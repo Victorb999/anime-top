@@ -1,5 +1,6 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link"
+import { notFound } from "next/navigation"
 import { getAnimeById } from "@/services/api"
 import { AnimeTrailer } from "@/components/AnimeTrailer/AnimeTrailer"
 
@@ -10,6 +11,7 @@ interface PageProps {
 export default async function Page({ params }: PageProps) {
   const { slug } = await params
   const animePage = await getAnimeById(parseInt(slug))
+  if (!animePage) notFound()
 
   const englishTitle = animePage.titles.find(
     (title) => title.type === "English"
