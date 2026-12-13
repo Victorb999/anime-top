@@ -30,7 +30,7 @@ export const AnimeList = ({ animeList, ranked = false }: AnimeListProps) => {
               className="w-full h-full object-cover transition-transform duration-300 ease-out group-hover:scale-[1.04]"
             />
             {ranked && (
-              <span className="absolute top-0 left-0 px-1.5 py-0.5 bg-pink-600 font-pixel text-xs">
+              <span className="absolute top-0 left-0 px-1.5 py-0.5 bg-pink-600 text-snow font-pixel text-xs">
                 #{String(index + 1).padStart(2, "0")}
               </span>
             )}

@@ -45,7 +45,7 @@ export default function MyList() {
                   <li key={i} className={`flex-col border border-line bg-ink lg:min-h-[7rem] ${shows.length || i === 0 ? "flex" : "hidden lg:flex"}`}>
                     <h3
                       className={`px-2 py-1 font-pixel text-[11px] uppercase border-b border-line ${
-                        i === 0 ? "bg-pink-600 text-white" : "text-white/70"
+                        i === 0 ? "bg-pink-600 text-snow" : "text-white/70"
                       }`}
                     >
                       {i === 0 ? "Today" : day.toLocaleDateString("en", { weekday: "short" })}

@@ -17,13 +17,15 @@ export const RandomAnime = () => {
 
   return (
     <button
-      className="btn-primary min-w-[150px]"
+      className="btn-primary sm:min-w-[150px]"
+      aria-label="Random anime"
       onClick={handleClick}
       disabled={loading}
       aria-busy={loading}
     >
       <Dices size={14} aria-hidden className={loading ? "animate-spin" : ""} />
-      {loading ? "Rolling…" : "Random"}
+      {/* no celular fica só o dado, senão o menu estoura */}
+      <span className="hidden sm:inline">{loading ? "Rolling…" : "Random"}</span>
     </button>
   )
 }

@@ -109,7 +109,7 @@ export default async function Page({ params }: PageProps) {
                 </span>
               )}
               {animePage.rank && (
-                <span className="flex items-center gap-1.5 px-3 py-1.5 bg-pink-600 font-pixel text-xs uppercase">
+                <span className="flex items-center gap-1.5 px-3 py-1.5 bg-pink-600 text-snow font-pixel text-xs uppercase">
                   <Trophy size={14} aria-hidden /> Rank #{animePage.rank}
                 </span>
               )}

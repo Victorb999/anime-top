@@ -14,7 +14,7 @@ export const FavoriteButton = ({ anime }: { anime: Favorite }) => {
       disabled={!ready}
       onClick={() => toggle(anime)}
       className="flex items-center gap-1.5 px-3 py-1.5 border border-line bg-ink font-pixel text-xs uppercase transition-colors
-      hover:border-pink-600 hover:text-pink-300 aria-pressed:bg-pink-600 aria-pressed:border-pink-600 aria-pressed:text-white
+      hover:border-pink-600 hover:text-pink-300 aria-pressed:bg-pink-600 aria-pressed:border-pink-600 aria-pressed:text-snow
       focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500"
     >
       <Heart size={14} aria-hidden className={active ? "fill-current" : ""} />

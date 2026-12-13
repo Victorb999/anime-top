@@ -60,7 +60,7 @@ export default async function CharacterPage({ params }: { params: Promise<{ id: 
           </div>
           <div className="flex flex-wrap items-center gap-2">
             {character.favorites != null && (
-              <span className="flex items-center gap-1.5 px-3 py-1.5 bg-pink-600 font-pixel text-xs uppercase">
+              <span className="flex items-center gap-1.5 px-3 py-1.5 bg-pink-600 text-snow font-pixel text-xs uppercase">
                 <Heart size={14} aria-hidden className="fill-current" /> {character.favorites.toLocaleString("en")} favorites
               </span>
             )}

@@ -26,7 +26,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    // o script põe o tema antes da pintura, por isso o html muda no cliente
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{document.documentElement.dataset.theme=localStorage.getItem("theme")||(matchMedia("(prefers-color-scheme: light)").matches?"light":"dark")}catch(e){}`,
+          }}
+        />
+      </head>
       <body
         className={`${inter.variable} ${display.variable} ${pixel.variable} font-sans min-h-dvh flex flex-col`}
       >

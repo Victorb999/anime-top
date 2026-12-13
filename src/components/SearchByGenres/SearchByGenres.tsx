@@ -52,7 +52,7 @@ export const SearchByGenres = () => {
             onClick={() => handleCheckboxChange(genre.mal_id)}
             className="px-2 py-0.5 rounded-sm text-xs border border-line bg-ink text-white/70 transition-colors
             hover:border-pink-600/60 hover:text-white
-            aria-pressed:bg-pink-600 aria-pressed:border-pink-600 aria-pressed:text-white
+            aria-pressed:bg-pink-600 aria-pressed:border-pink-600 aria-pressed:text-snow
             focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500"
           >
             {genre.name}

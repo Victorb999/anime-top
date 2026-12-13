@@ -3,6 +3,7 @@ import { Heart, House, Search, Users } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 import { RandomAnime } from "../RandomAnime/RandomAnime"
+import { ThemeToggle } from "../ThemeToggle/ThemeToggle"
 
 const tickerText =
   "★ Welcome to Anime Top ★ Seasonal charts, top rankings and search ★ Data refreshed every hour ★ Can't decide? Roll the dice ★ "
@@ -78,7 +79,8 @@ export const Header = () => {
               {tickerText}
             </div>
           </div>
-          <div className="ml-auto md:ml-0">
+          <div className="ml-auto md:ml-0 flex items-center gap-2">
+            <ThemeToggle />
             <RandomAnime />
           </div>
         </div>
