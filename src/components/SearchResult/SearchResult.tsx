@@ -1,4 +1,4 @@
-import { AnimeList } from "../AnimeList/AnimeList"
+import { AnimeList, AnimeListSkeleton } from "../AnimeList/AnimeList"
 import useStore from "@/store/store"
 
 interface SearchResultProps {
@@ -25,7 +25,7 @@ export const SearchResult = ({ searchAction }: SearchResultProps) => {
     )
 
   if (loading) {
-    return <div>Loading...</div>
+    return <AnimeListSkeleton />
   }
 
   if (error) {

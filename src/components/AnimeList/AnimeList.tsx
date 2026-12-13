@@ -40,3 +40,19 @@ export const AnimeList = ({ animeList }: AnimeListProps) => {
     </div>
   )
 }
+
+// mesmo formato do card acima, pra tela não pular quando os dados chegam
+export const AnimeListSkeleton = ({ count = 10 }: { count?: number }) => (
+  <div className="flex flex-wrap gap-4 justify-center" aria-busy="true" aria-label="Loading">
+    {Array.from({ length: count }, (_, i) => (
+      <div key={i} className="flex items-center gap-2 w-[200px] rounded-e bg-custom-secondary animate-pulse">
+        <div className="w-[80px] h-[113px] bg-white/10" />
+        <div className="flex flex-col gap-2 flex-1 pr-2">
+          <div className="h-3 rounded bg-white/10" />
+          <div className="h-3 w-2/3 rounded bg-white/10" />
+          <div className="h-4 w-1/3 rounded bg-white/10 mt-1" />
+        </div>
+      </div>
+    ))}
+  </div>
+)

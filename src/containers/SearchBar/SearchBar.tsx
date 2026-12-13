@@ -16,12 +16,12 @@ export const SearchBar = () => {
   const [searchAction, setSearchAction] = useState<boolean>(false)
 
   const searchAnime = async () => {
+    setSearchAction(true)
     useStore.getState().setLoading(true)
     const animeList = await getAnimeSearch(searchParams)
     if (!animeList) useStore.getState().setError(true)
     useStore.getState().setLoading(false)
     useStore.getState().setAnimeList(animeList)
-    setSearchAction(true)
   }
 
   return (

@@ -1,5 +1,5 @@
 import { getAnimeTop } from "@/services/api"
-import { AnimeList } from "@/components/AnimeList/AnimeList"
+import { AnimeList, AnimeListSkeleton } from "@/components/AnimeList/AnimeList"
 import { useEffect, useState } from "react"
 import { Anime } from "@/services/types"
 
@@ -9,6 +9,7 @@ export const AnimeTopList = ({ filter }: { filter: string }) => {
 
   useEffect(() => {
     const fetchData = async () => {
+      setLoading(true)
       const data = await getAnimeTop(filter)
       setAnimeTopList(data)
       setLoading(false)
@@ -17,11 +18,7 @@ export const AnimeTopList = ({ filter }: { filter: string }) => {
   }, [filter])
 
   if (loading) {
-    return (
-      <div className="flex w-full justify-center items-center pulse">
-        Loading...
-      </div>
-    )
+    return <AnimeListSkeleton />
   }
 
   if (!animeTopList) {

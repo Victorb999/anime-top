@@ -1,5 +1,5 @@
 import { getSeasonNow } from "@/services/api"
-import { AnimeList } from "@/components/AnimeList/AnimeList"
+import { AnimeList, AnimeListSkeleton } from "@/components/AnimeList/AnimeList"
 import { Anime } from "@/services/types"
 import { useState, useEffect } from "react"
 
@@ -17,9 +17,7 @@ export const AnimeSeasonList = () => {
   }, [])
 
   if (loading) {
-    return (
-      <div className="flex w-full justify-center items-center">Loading...</div>
-    )
+    return <AnimeListSkeleton />
   }
 
   if (!animeSeasonList) {
