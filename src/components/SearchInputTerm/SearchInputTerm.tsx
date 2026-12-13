@@ -10,11 +10,10 @@ export const SearchInputTerm = () => {
     <input
       type="text"
       onChange={(e) => setTerm(e.target.value)}
-      className="rounded text-white bg-custom-secondary  border-none 
-      outline-none h-[40px] m-0 p-2 duration-200
-       hover:bg-custom-secondary  active:bg-gray-800"
+      className="field"
       defaultValue={searchParams.q}
       placeholder="Search anime by name..."
+      aria-label="Anime name"
     />
   )
 }

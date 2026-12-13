@@ -68,7 +68,10 @@ export const toEdgePath = (path: string) => {
 }
 
 export const toJikanBody = (
-  json: { data: EdgeItem | EdgeItem[] },
+  json: {
+    data: EdgeItem | EdgeItem[]
+    meta?: { pagination?: { page: number; hasNextPage: boolean } }
+  },
   after: ReturnType<typeof toEdgePath>["after"]
 ) => {
   if (!Array.isArray(json.data)) return { data: toJikan(json.data) }
@@ -77,5 +80,10 @@ export const toJikanBody = (
     .filter((a) => !after.maxScore || (a.score != null && a.score <= after.maxScore))
     // shortcut: limite e nota máxima filtram só a 1ª página do Jikan-Edge (até 50 itens); paginar se precisar de mais
     .slice(0, after.limit)
-  return { data: list.map(toJikan) }
+  const page = json.meta?.pagination
+  return {
+    data: list.map(toJikan),
+    // o Jikan-Edge não informa o total de páginas, só se existe a próxima
+    ...(page && { pagination: { current_page: page.page, has_next_page: page.hasNextPage } }),
+  }
 }

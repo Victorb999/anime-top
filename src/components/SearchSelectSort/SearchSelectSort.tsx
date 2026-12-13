@@ -16,10 +16,9 @@ export const SearchSelectSort = () => {
 
   return (
     <select
+      aria-label="Sort"
       onChange={(e) => setType(e.target.value as "none" | "desc" | "asc")}
-      className="rounded text-white bg-custom-secondary  border-none 
-      outline-none h-[40px] m-0 p-2 duration-200
-       hover:bg-custom-secondary  active:bg-gray-800"
+      className="field"
       defaultValue={searchParams.sort ?? "none"}
     >
       <option value="none">Sort by</option>

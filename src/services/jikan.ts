@@ -14,7 +14,7 @@ const request = async (path: string) => {
   return { status: res.status, body: JSON.stringify(toJikanBody(await res.json(), after)) }
 }
 
-const cachedRequest = unstable_cache(request, ["jikan-edge"], { revalidate: 3600 })
+const cachedRequest = unstable_cache(request, ["jikan-edge-v2"], { revalidate: 3600 })
 
 // Só no servidor. Guarda cada resposta por 1h; "random" nunca é cacheado.
 export const fetchJikan = (path: string) =>

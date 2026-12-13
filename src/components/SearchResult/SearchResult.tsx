@@ -1,54 +1,61 @@
+/* eslint-disable @next/next/no-img-element */
 import { AnimeList, AnimeListSkeleton } from "../AnimeList/AnimeList"
+import { Panel } from "../Panel/Panel"
 import useStore from "@/store/store"
+import { ChevronLeft, ChevronRight, ListFilter } from "lucide-react"
 
 interface SearchResultProps {
   searchAction: boolean
+  page: number
+  hasNext: boolean
+  onPage: (page: number) => void
 }
 
-export const SearchResult = ({ searchAction }: SearchResultProps) => {
+const pageButton =
+  "flex items-center gap-1 px-3 py-1.5 border border-line bg-ink font-pixel text-[11px] uppercase transition-colors hover:border-pink-600 hover:text-pink-300 disabled:opacity-30 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500"
+
+export const SearchResult = ({ searchAction, page, hasNext, onPage }: SearchResultProps) => {
   const { loading, error, animeList } = useStore()
 
-  if (!searchAction && animeList.length === 0)
-    return (
-      <div>
-        <div className="flex flex-col items-center justify-center gap-2">
-          <span className="font-md font-bold">
-            Use the filters to seek your anime =]
-          </span>
-          <img
-            src="./yuji.png"
-            alt="Anime Search"
-            className="w-[200px] h-[200px]"
-          />
+  const body = (() => {
+    if (!searchAction && animeList.length === 0)
+      return (
+        <div className="flex items-center gap-4 py-2">
+          <img src="./yuji.png" alt="" className="w-[110px] h-[110px] shrink-0" />
+          <p className="text-white/70">
+            Pick some filters in the sidebar and hit{" "}
+            <span className="font-pixel text-xs text-pink-400">Search</span>.
+          </p>
         </div>
-      </div>
-    )
-
-  if (loading) {
-    return <AnimeListSkeleton />
-  }
-
-  if (error) {
-    return <div>Ops ocorreu um erro.</div>
-  }
-
-  if (searchAction && animeList.length === 0) {
+      )
+    if (loading) return <AnimeListSkeleton />
+    if (error)
+      return <p className="text-white/70">Something went wrong. Try again in a moment.</p>
+    if (animeList.length === 0)
+      return <p className="text-white/70">No anime matches these filters. Try loosening them.</p>
     return (
-      <div>
-        Não encontramos nenhum anime com esse filtro de busca. Tente outro
-        filtro
+      <div className="flex flex-col gap-4">
+        <AnimeList animeList={animeList} />
+        {(page > 1 || hasNext) && (
+          <nav aria-label="Pagination" className="flex items-center justify-center gap-2">
+            <button className={pageButton} disabled={page === 1} onClick={() => onPage(page - 1)}>
+              <ChevronLeft size={14} aria-hidden /> Prev
+            </button>
+            <span className="px-3 font-pixel text-xs text-white/60" aria-current="page">
+              Page {page}
+            </span>
+            <button className={pageButton} disabled={!hasNext} onClick={() => onPage(page + 1)}>
+              Next <ChevronRight size={14} aria-hidden />
+            </button>
+          </nav>
+        )}
       </div>
     )
-  }
+  })()
 
   return (
-    <div
-      className="flex flex-col w-full items-center
-      justify-center gap-4  p-4
-      border-b border-[#302c33]"
-    >
-      <h1 className="text-2xl font-bold ml-10">Search results</h1>
-      <AnimeList animeList={animeList} />
-    </div>
+    <Panel title={searchAction && !loading ? `Results · page ${page}` : "Results"} jp="検索結果" icon={ListFilter}>
+      {body}
+    </Panel>
   )
 }

@@ -44,6 +44,7 @@ export const SearchSelectOrder = () => {
 
   return (
     <select
+      aria-label="Order by"
       onChange={(e) =>
         setType(
           e.target.value as
@@ -62,9 +63,7 @@ export const SearchSelectOrder = () => {
             | "favorites"
         )
       }
-      className="rounded text-white bg-custom-secondary  border-none 
-      outline-none h-[40px] m-0 p-2 duration-200 w-[150px]
-       hover:bg-custom-secondary  active:bg-gray-800"
+      className="field"
       defaultValue={searchParams.order_by ?? "none"}
     >
       <option value="none">Order by</option>

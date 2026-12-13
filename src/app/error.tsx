@@ -1,20 +1,21 @@
 "use client"
 import Link from "next/link"
+import { ArrowLeft } from "lucide-react"
 
 export default function Error({ reset }: { reset: () => void }) {
   return (
     <div className="flex flex-col h-[80dvh] items-center justify-center gap-4">
-      <h1 className="text-2xl font-bold">A API de animes não respondeu</h1>
-      <p>Pode estar fora do ar. Tente de novo em alguns minutos.</p>
+      <h1 className="font-display text-2xl">The anime API didn’t respond</h1>
+      <p>It may be down. Try again in a few minutes.</p>
       <div className="flex gap-2">
         <button
           onClick={reset}
-          className="p-2 bg-gradient-to-r from-rose-700 to-pink-700 text-white font-bold rounded-sm duration-200 hover:brightness-150"
+          className="btn-primary"
         >
-          Tentar de novo
+          Try again
         </button>
-        <Link className="p-2 border border-rose-700 rounded-sm" href="/">
-          ⬅️ Go back
+        <Link className="inline-flex items-center gap-2 px-3 py-2 rounded-sm border border-line font-pixel text-xs uppercase transition-colors hover:border-pink-600" href="/">
+          <ArrowLeft size={14} aria-hidden /> Go back
         </Link>
       </div>
     </div>

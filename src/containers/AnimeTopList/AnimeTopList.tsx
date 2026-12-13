@@ -22,12 +22,12 @@ export const AnimeTopList = ({ filter }: { filter: string }) => {
   }
 
   if (!animeTopList) {
-    return <div>No data available</div>
+    return <p className="text-white/60">No data available.</p>
   }
 
   return (
     <div>
-      <AnimeList animeList={animeTopList?.data} />
+      <AnimeList animeList={animeTopList?.data} ranked />
     </div>
   )
 }

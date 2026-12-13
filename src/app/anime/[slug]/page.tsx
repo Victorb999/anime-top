@@ -1,8 +1,10 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link"
 import { notFound } from "next/navigation"
+import { ArrowLeft, BookOpen, ChevronRight, Info, Star, Trophy, Tv } from "lucide-react"
 import { getAnimeById } from "@/services/api"
 import { AnimeTrailer } from "@/components/AnimeTrailer/AnimeTrailer"
+import { Panel } from "@/components/Panel/Panel"
 
 interface PageProps {
   params: Promise<{ slug: string }>
@@ -15,88 +17,121 @@ export default async function Page({ params }: PageProps) {
 
   const englishTitle = animePage.titles.find(
     (title) => title.type === "English"
-  )
+  )?.title
+  const { from, to } = animePage.aired?.prop ?? {}
+  const broadcast = [
+    animePage.broadcast?.day,
+    animePage.broadcast?.time,
+    animePage.broadcast?.timezone,
+  ]
+    .filter(Boolean)
+    .join(" ")
+
+  // linhas vazias somem, em vez de mostrar "undefined"
+  const details = [
+    ["Type", animePage.type],
+    ["Episodes", animePage.episodes],
+    ["Duration", animePage.duration],
+    ["Aired", from?.year && `${from.year}${to?.year ? ` – ${to.year}` : ""}`],
+    ["Broadcast", broadcast],
+    ["Studio", animePage.studios?.map((s) => s.name).join(", ")],
+  ].filter(([, value]) => value)
+
+  const tags = [...(animePage.genres ?? []), ...(animePage.themes ?? [])]
 
   return (
-    <div
-      className={`flex 
-        flex-col
-        sm:flex-row
-        gap-4
-        h-[90dvh]
-        items-start 
-        justify-around
-        `}
-      style={{
-        backgroundImage: `linear-gradient(rgba(0, 0, 0, 0.98), rgba(0, 0, 0, 0.9)), url(${
-          animePage?.trailer?.images?.maximum_image_url ?? ""
-        })`,
-        backgroundRepeat: "no-repeat",
-        backgroundSize: "cover",
-      }}
-    >
+    <div className="relative">
+      {/* capa do trailer borrada no topo, some no fundo */}
       <div
-        className="flex 
-      flex-col
-      sm:flex-row
-      justify-center items-center p-4 gap-4"
-      >
-        <div>
-          <img
-            src={animePage.images?.webp.large_image_url}
-            alt={animePage.title}
-            className="max-h-[500px]"
-          />
-        </div>
-        <div className="flex flex-col p-2 max-w-[500px] ">
-          <h1
-            title={animePage.title}
-            className="cursor-default font-bold text-xl"
-          >
-            {animePage.title}
-          </h1>
-          <h1
-            title={englishTitle?.title}
-            className="cursor-default font-bold text-xl text-red-800"
-          >
-            {englishTitle?.title}
-          </h1>
+        aria-hidden
+        className="absolute inset-x-0 top-0 h-[360px] bg-cover bg-center opacity-25 [mask-image:linear-gradient(black,transparent)]"
+        style={{
+          backgroundImage: `url(${animePage.trailer?.images?.maximum_image_url ?? ""})`,
+        }}
+      />
+      <div className="relative max-w-6xl mx-auto px-4 py-6">
+        <nav aria-label="Breadcrumb" className="flex items-center gap-1 mb-4 font-pixel text-[10px] uppercase tracking-wider text-white/50">
+          <Link href="/" className="hover:text-pink-400">Home</Link>
+          <ChevronRight size={12} aria-hidden />
+          <span className="text-white/80 truncate">{animePage.title}</span>
+        </nav>
 
-          <p>{animePage.type}</p>
-          <p>{animePage.genres?.map((genres) => `${genres.name} `)}</p>
-          <p>{animePage.duration}</p>
-          <p>{animePage.episodes} episodes</p>
-          <p className="font-bold">{animePage.score} ⭐</p>
-          <p>Rank {animePage.rank}</p>
-          <p>{animePage.themes?.map((themes) => `${themes.name} `)}</p>
-          <p className="font-bold">
-            Studio ➡️ {animePage.studios?.map((studio) => ` ${studio.name} `)}
-          </p>
+        <div className="grid gap-6 md:grid-cols-[240px_minmax(0,1fr)] items-start">
+          <div className="flex flex-col gap-4">
+            <div className="panel p-1.5">
+              <div className="relative scanlines">
+                <img
+                  src={animePage.images?.webp.large_image_url}
+                  alt={animePage.title}
+                  className="w-full"
+                />
+              </div>
+            </div>
+            {details.length > 0 && (
+              <Panel title="Info" jp="情報" icon={Info}>
+                <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
+                  {details.map(([label, value]) => (
+                    <div key={label as string} className="contents">
+                      <dt className="font-pixel text-[10px] uppercase leading-5 text-white/45">{label}</dt>
+                      <dd>{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </Panel>
+            )}
+          </div>
 
-          <p>
-            {animePage.broadcast?.day} {animePage.broadcast?.time}{" "}
-            {animePage.broadcast?.timezone}
-          </p>
-          <p>
-            {animePage.aired?.prop.from.year} ~ {animePage.aired?.prop.to.year}
-          </p>
-          <span className="text-sm">{animePage.synopsis}</span>
-          <Link
-            className="flex justify-center items-center p-2 mt-2 bg-gradient-to-r from-rose-700 to-pink-700
-         text-white font-bold rounded-sm duration-200 hover:brightness-150 w-[120px]"
-            href="/"
-          >
-            ⬅️ Go back
-          </Link>
+          <div className="flex flex-col gap-5 min-w-0">
+            <div>
+              <h1 className="font-display text-3xl sm:text-4xl leading-tight text-balance">
+                {animePage.title}
+              </h1>
+              {englishTitle && englishTitle !== animePage.title && (
+                <p className="mt-1 text-lg text-pink-400">{englishTitle}</p>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center gap-3">
+              {animePage.score && (
+                <span className="flex items-center gap-1.5 px-3 py-1.5 bg-ink border border-line text-xl font-bold">
+                  <Star size={18} aria-hidden className="fill-amber-400 text-amber-400" />
+                  {animePage.score}
+                </span>
+              )}
+              {animePage.rank && (
+                <span className="flex items-center gap-1.5 px-3 py-1.5 bg-pink-600 font-pixel text-xs uppercase">
+                  <Trophy size={14} aria-hidden /> Rank #{animePage.rank}
+                </span>
+              )}
+            </div>
+
+            {tags.length > 0 && (
+              <ul className="flex flex-wrap gap-1.5" aria-label="Genres">
+                {tags.map((tag) => (
+                  <li key={tag.name} className="chip">{tag.name}</li>
+                ))}
+              </ul>
+            )}
+
+            {animePage.synopsis && (
+              <Panel title="Synopsis" jp="あらすじ" icon={BookOpen}>
+                <p className="max-w-prose leading-relaxed text-white/80">
+                  {animePage.synopsis}
+                </p>
+              </Panel>
+            )}
+
+            {animePage.trailer?.embed_url && (
+              <Panel title="Trailer" jp="予告編" icon={Tv}>
+                <AnimeTrailer trailer={animePage.trailer.embed_url} />
+              </Panel>
+            )}
+
+            <Link className="btn-primary self-start" href="/">
+              <ArrowLeft size={14} aria-hidden /> Go back
+            </Link>
+          </div>
         </div>
-      </div>
-      <div className="flex flex-col justify-center items-center p-4 gap-4">
-        {animePage.trailer?.embed_url && (
-          <>
-            <h1 className="text-2xl font-bold">Trailer</h1>
-            <AnimeTrailer trailer={animePage.trailer.embed_url} />
-          </>
-        )}
       </div>
     </div>
   )

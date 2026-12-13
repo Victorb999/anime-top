@@ -21,7 +21,7 @@ export const AnimeSeasonList = () => {
   }
 
   if (!animeSeasonList) {
-    return <div>No data available</div>
+    return <p className="text-white/60">No data available.</p>
   }
   return (
     <div>

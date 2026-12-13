@@ -24,15 +24,13 @@ export const getAnimeById = async (id: number): Promise<Daum | null> => {
   if (status !== 200) return null
   return JSON.parse(body).data
 }
-export const getAnimeSearch = async (params: SearchParams): Promise<Daum[]> => {
+export const getAnimeSearch = async (params: SearchParams): Promise<Anime | null> => {
   // @ts-ignore
   const searchParams = new URLSearchParams(params)
 
   return await api
     .get(`anime?${searchParams}`)
-    .then((data) => {
-      return data.data.data
-    })
+    .then((data) => data.data)
     .catch((error) => {
       console.error(error.message)
       return null

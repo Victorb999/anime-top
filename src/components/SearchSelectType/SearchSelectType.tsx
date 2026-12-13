@@ -18,6 +18,7 @@ export const SearchSelectType = () => {
 
   return (
     <select
+      aria-label="Type"
       onChange={(e) =>
         setType(
           e.target.value as
@@ -30,9 +31,7 @@ export const SearchSelectType = () => {
             | "music"
         )
       }
-      className="rounded text-white bg-custom-secondary  border-none 
-      outline-none h-[40px] m-0 p-2 duration-200
-       hover:bg-custom-secondary  active:bg-gray-800"
+      className="field"
       defaultValue={searchParams.type ?? "all"}
     >
       <option value="all">Select type</option>

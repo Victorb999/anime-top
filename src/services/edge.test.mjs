@@ -41,3 +41,10 @@ test("converte para o formato da Jikan", () => {
   assert.deepEqual(a.aired.prop, { from: { year: 1998 }, to: { year: null } })
   assert.equal(toJikan({ malId: 2, imageUrl: "list.jpg" }).images.webp.image_url, "list.jpg")
 })
+
+test("repassa a paginação do Jikan-Edge", () => {
+  const { after } = toEdgePath("anime?q=x&page=2")
+  const body = toJikanBody({ data: [{ malId: 1 }], meta: { pagination: { page: 2, hasNextPage: true } } }, after)
+  assert.deepEqual(body.pagination, { current_page: 2, has_next_page: true })
+  assert.equal(toJikanBody({ data: [] }, after).pagination, undefined)
+})
