@@ -20,8 +20,8 @@ export const getSeasonNow = async (): Promise<Anime> => {
 }
 export const getAnimeById = async (id: number): Promise<Daum | null> => {
   const { status, body } = await fetchJikan(`anime/${id}`)
-  // 404 = anime não existe; outras falhas (timeout, API fora) vão pro error.tsx
-  if (status === 404) return null
+  // 4xx = anime não existe ou id inválido; falhas da API (timeout, 5xx) vão pro error.tsx
+  if (status !== 200) return null
   return JSON.parse(body).data
 }
 export const getAnimeSearch = async (params: SearchParams): Promise<Daum[]> => {

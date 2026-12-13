@@ -1,18 +1,20 @@
 import { unstable_cache } from "next/cache"
-
-const JIKAN_URL = "https://api.jikan.moe/v4/"
+import { EDGE_URL, toEdgePath, toJikanBody } from "./edge"
 
 const request = async (path: string) => {
-  const res = await fetch(JIKAN_URL + path, {
+  const { edgePath, after } = toEdgePath(path)
+  const res = await fetch(EDGE_URL + edgePath, {
     cache: "no-store",
     signal: AbortSignal.timeout(10000),
   })
-  // Falha lança erro e não entra no cache: o Next continua servindo a última resposta boa.
-  if (!res.ok && res.status !== 404) throw new Error(`Jikan respondeu ${res.status}`)
-  return { status: res.status, body: await res.text() }
+  // 5xx/timeout lança erro e não entra no cache: o Next continua servindo a última resposta boa.
+  // 4xx (anime inexistente, parâmetro inválido) é resposta definitiva e passa direto.
+  if (res.status >= 500) throw new Error(`Jikan-Edge respondeu ${res.status}`)
+  if (!res.ok) return { status: res.status, body: await res.text() }
+  return { status: res.status, body: JSON.stringify(toJikanBody(await res.json(), after)) }
 }
 
-const cachedRequest = unstable_cache(request, ["jikan"], { revalidate: 3600 })
+const cachedRequest = unstable_cache(request, ["jikan-edge"], { revalidate: 3600 })
 
 // Só no servidor. Guarda cada resposta por 1h; "random" nunca é cacheado.
 export const fetchJikan = (path: string) =>
