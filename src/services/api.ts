@@ -3,6 +3,7 @@ import { Anime, Daum, SearchParams, Genre } from "./types"
 
 export const api = axios.create({
   baseURL: `https://api.jikan.moe/v4/`,
+  timeout: 10000,
 })
 
 export const getSeasonNow = async (): Promise<Anime> => {
@@ -12,6 +13,7 @@ export const getSeasonNow = async (): Promise<Anime> => {
       return data.data
     })
     .catch((error) => {
+      console.error(error.message)
       return null
     })
 }
@@ -22,7 +24,9 @@ export const getAnimeById = async (id: number): Promise<Daum> => {
       return data.data.data
     })
     .catch((error) => {
-      return null
+      // 404 = anime não existe; outras falhas (timeout, API fora) vão pro error.tsx
+      if (error.response?.status === 404) return null
+      throw error
     })
 }
 export const getAnimeSearch = async (params: SearchParams): Promise<Daum[]> => {
@@ -35,6 +39,7 @@ export const getAnimeSearch = async (params: SearchParams): Promise<Daum[]> => {
       return data.data.data
     })
     .catch((error) => {
+      console.error(error.message)
       return null
     })
 }
@@ -46,7 +51,7 @@ export const getAnimeGenres = async (): Promise<Genre[]> => {
       return data.data.data
     })
     .catch((error) => {
-      console.log(error)
+      console.error(error.message)
       return null
     })
 }
@@ -58,6 +63,7 @@ export const getAnimeRandom = async (): Promise<Daum> => {
       return data.data.data
     })
     .catch((error) => {
+      console.error(error.message)
       return null
     })
 }
@@ -69,6 +75,7 @@ export const getAnimeTop = async (filter: string): Promise<Anime> => {
       return data.data
     })
     .catch((error) => {
+      console.error(error.message)
       return null
     })
 }

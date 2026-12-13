@@ -12,7 +12,7 @@ export const SearchByGenres = () => {
   useEffect(() => {
     const fetchAnimeGenres = async () => {
       const genres = await getAnimeGenres()
-      setAnimeGenres(genres)
+      setAnimeGenres(genres ?? [])
     }
 
     fetchAnimeGenres()
