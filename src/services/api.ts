@@ -1,9 +1,10 @@
 import axios from "axios"
 import { Anime, Daum, SearchParams, Genre } from "./types"
+import { fetchJikan } from "./jikan"
 
 export const api = axios.create({
-  baseURL: `https://api.jikan.moe/v4/`,
-  timeout: 10000,
+  baseURL: `/api/jikan/`, // rota do Next com cache (src/app/api/jikan)
+  timeout: 15000, // maior que os 10s da rota, pra ela ter tempo de responder com o cache
 })
 
 export const getSeasonNow = async (): Promise<Anime> => {
@@ -17,17 +18,11 @@ export const getSeasonNow = async (): Promise<Anime> => {
       return null
     })
 }
-export const getAnimeById = async (id: number): Promise<Daum> => {
-  return await api
-    .get(`anime/${id}`)
-    .then((data) => {
-      return data.data.data
-    })
-    .catch((error) => {
-      // 404 = anime não existe; outras falhas (timeout, API fora) vão pro error.tsx
-      if (error.response?.status === 404) return null
-      throw error
-    })
+export const getAnimeById = async (id: number): Promise<Daum | null> => {
+  const { status, body } = await fetchJikan(`anime/${id}`)
+  // 404 = anime não existe; outras falhas (timeout, API fora) vão pro error.tsx
+  if (status === 404) return null
+  return JSON.parse(body).data
 }
 export const getAnimeSearch = async (params: SearchParams): Promise<Daum[]> => {
   // @ts-ignore
