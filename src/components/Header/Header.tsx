@@ -1,5 +1,5 @@
 import Logo from "@/assets/logo.svg"
-import { House, Search } from "lucide-react"
+import { Heart, House, Search, Users } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 import { RandomAnime } from "../RandomAnime/RandomAnime"
@@ -41,7 +41,7 @@ export const Header = () => {
       </div>
 
       <nav className="sticky top-0 z-20 bg-ink/90 backdrop-blur border-b border-line">
-        <div className="max-w-6xl mx-auto px-4 h-11 flex items-center gap-4">
+        <div className="max-w-6xl mx-auto px-4 h-11 flex items-center gap-3 sm:gap-4">
           <Link
             href="/"
             className="flex items-center gap-1.5 font-pixel text-xs uppercase hover:text-pink-400 transition-colors"
@@ -53,6 +53,21 @@ export const Header = () => {
             className="flex items-center gap-1.5 font-pixel text-xs uppercase hover:text-pink-400 transition-colors"
           >
             <Search size={14} aria-hidden /> Search
+          </Link>
+          {/* no celular fica só o ícone, senão a barra estoura */}
+          <Link
+            href="/characters"
+            aria-label="Characters"
+            className="flex items-center gap-1.5 font-pixel text-xs uppercase hover:text-pink-400 transition-colors"
+          >
+            <Users size={14} aria-hidden /> <span className="hidden sm:inline">Characters</span>
+          </Link>
+          <Link
+            href="/my-list"
+            aria-label="My list"
+            className="flex items-center gap-1.5 font-pixel text-xs uppercase hover:text-pink-400 transition-colors"
+          >
+            <Heart size={14} aria-hidden /> <span className="hidden sm:inline">My list</span>
           </Link>
           <div
             className="ticker-wrap hidden md:block flex-1 overflow-hidden border-x border-line px-2"

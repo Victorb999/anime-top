@@ -1,5 +1,5 @@
 import axios from "axios"
-import { Anime, Daum, SearchParams, Genre } from "./types"
+import { Anime, Character, Daum, SearchParams, Genre, Review } from "./types"
 import { fetchJikan } from "./jikan"
 
 export const api = axios.create({
@@ -24,6 +24,35 @@ export const getAnimeById = async (id: number): Promise<Daum | null> => {
   if (status !== 200) return null
   return JSON.parse(body).data
 }
+// Extras da página (reviews, recomendações): se falharem, a página abre sem eles.
+const getOptionalList = async <T,>(path: string): Promise<T[]> => {
+  try {
+    const { status, body } = await fetchJikan(path)
+    return status === 200 ? JSON.parse(body).data : []
+  } catch (error) {
+    console.error((error as Error).message)
+    return []
+  }
+}
+export const getAnimeReviews = (id: number) => getOptionalList<Review>(`anime/${id}/reviews`)
+export const getAnimeRecommendations = (id: number) =>
+  getOptionalList<Daum>(`anime/${id}/recommendations?limit=10`)
+
+export const getCharacterById = async (id: number): Promise<Character | null> => {
+  const { status, body } = await fetchJikan(`characters/${id}/full`)
+  if (status !== 200) return null
+  return JSON.parse(body).data
+}
+// sem termo de busca mostra os personagens mais populares
+export const getCharacters = async (q: string, page: number): Promise<{ data: Character[]; pagination?: { has_next_page: boolean } } | null> =>
+  api
+    .get(q ? `characters?${new URLSearchParams({ q, page: String(page) })}` : `top/characters?page=${page}`)
+    .then((res) => res.data)
+    .catch((error) => {
+      console.error(error.message)
+      return null
+    })
+
 export const getAnimeSearch = async (params: SearchParams): Promise<Anime | null> => {
   // @ts-ignore
   const searchParams = new URLSearchParams(params)

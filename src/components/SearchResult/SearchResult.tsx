@@ -2,7 +2,8 @@
 import { AnimeList, AnimeListSkeleton } from "../AnimeList/AnimeList"
 import { Panel } from "../Panel/Panel"
 import useStore from "@/store/store"
-import { ChevronLeft, ChevronRight, ListFilter } from "lucide-react"
+import { ListFilter } from "lucide-react"
+import { Pager } from "../Pager/Pager"
 
 interface SearchResultProps {
   searchAction: boolean
@@ -10,9 +11,6 @@ interface SearchResultProps {
   hasNext: boolean
   onPage: (page: number) => void
 }
-
-const pageButton =
-  "flex items-center gap-1 px-3 py-1.5 border border-line bg-ink font-pixel text-[11px] uppercase transition-colors hover:border-pink-600 hover:text-pink-300 disabled:opacity-30 disabled:pointer-events-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-pink-500"
 
 export const SearchResult = ({ searchAction, page, hasNext, onPage }: SearchResultProps) => {
   const { loading, error, animeList } = useStore()
@@ -36,19 +34,7 @@ export const SearchResult = ({ searchAction, page, hasNext, onPage }: SearchResu
     return (
       <div className="flex flex-col gap-4">
         <AnimeList animeList={animeList} />
-        {(page > 1 || hasNext) && (
-          <nav aria-label="Pagination" className="flex items-center justify-center gap-2">
-            <button className={pageButton} disabled={page === 1} onClick={() => onPage(page - 1)}>
-              <ChevronLeft size={14} aria-hidden /> Prev
-            </button>
-            <span className="px-3 font-pixel text-xs text-white/60" aria-current="page">
-              Page {page}
-            </span>
-            <button className={pageButton} disabled={!hasNext} onClick={() => onPage(page + 1)}>
-              Next <ChevronRight size={14} aria-hidden />
-            </button>
-          </nav>
-        )}
+        <Pager page={page} hasNext={hasNext} onPage={onPage} />
       </div>
     )
   })()

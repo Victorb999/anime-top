@@ -199,3 +199,28 @@ export interface SearchParams {
   start_date?: string;
   end_date?: string;
 }
+
+export interface Review {
+  reviewId: number;
+  username: string;
+  imageUrl?: string;
+  date: string;
+  tag?: string;
+  score: number;
+  reviewText: string;
+  url: string;
+  isSpoiler: boolean;
+  isPreliminary: boolean;
+}
+
+export interface Character {
+  mal_id: number;
+  name: string;
+  nameKanji?: string;
+  nicknames?: string[];
+  imageUrl?: string;
+  about?: string;
+  favorites?: number;
+  anime?: { malId: number; title: string; imageUrl?: string; role?: string }[];
+  voices?: { malId: number; name: string; imageUrl?: string; language: string }[];
+}

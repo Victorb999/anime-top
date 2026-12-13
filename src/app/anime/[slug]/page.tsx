@@ -1,8 +1,11 @@
 /* eslint-disable @next/next/no-img-element */
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { ArrowLeft, BookOpen, ChevronRight, Info, Star, Trophy, Tv } from "lucide-react"
-import { getAnimeById } from "@/services/api"
+import { ArrowLeft, BookOpen, ChevronRight, Info, MessageSquare, Star, ThumbsUp, Trophy, Tv } from "lucide-react"
+import { getAnimeById, getAnimeRecommendations, getAnimeReviews } from "@/services/api"
+import { AnimeList } from "@/components/AnimeList/AnimeList"
+import { FavoriteButton } from "@/components/FavoriteButton/FavoriteButton"
+import { ReviewList } from "@/components/ReviewList/ReviewList"
 import { AnimeTrailer } from "@/components/AnimeTrailer/AnimeTrailer"
 import { Panel } from "@/components/Panel/Panel"
 
@@ -12,8 +15,15 @@ interface PageProps {
 
 export default async function Page({ params }: PageProps) {
   const { slug } = await params
-  const animePage = await getAnimeById(parseInt(slug))
+  const id = parseInt(slug)
+  const [animePage, reviews, recommendations] = await Promise.all([
+    getAnimeById(id),
+    getAnimeReviews(id),
+    getAnimeRecommendations(id),
+  ])
   if (!animePage) notFound()
+  // reviews com spoiler ficam de fora; quem quiser lê no MyAnimeList
+  const topReviews = reviews.filter((review) => !review.isSpoiler).slice(0, 4)
 
   const englishTitle = animePage.titles.find(
     (title) => title.type === "English"
@@ -103,6 +113,16 @@ export default async function Page({ params }: PageProps) {
                   <Trophy size={14} aria-hidden /> Rank #{animePage.rank}
                 </span>
               )}
+              <FavoriteButton
+                anime={{
+                  mal_id: animePage.mal_id,
+                  title: animePage.title,
+                  images: animePage.images,
+                  score: animePage.score,
+                  airing: animePage.airing,
+                  broadcast: animePage.broadcast,
+                }}
+              />
             </div>
 
             {tags.length > 0 && (
@@ -124,6 +144,18 @@ export default async function Page({ params }: PageProps) {
             {animePage.trailer?.embed_url && (
               <Panel title="Trailer" jp="予告編" icon={Tv}>
                 <AnimeTrailer trailer={animePage.trailer.embed_url} />
+              </Panel>
+            )}
+
+            {topReviews.length > 0 && (
+              <Panel title="Reviews" jp="レビュー" icon={MessageSquare}>
+                <ReviewList reviews={topReviews} />
+              </Panel>
+            )}
+
+            {recommendations.length > 0 && (
+              <Panel title="If you liked this" jp="おすすめ" icon={ThumbsUp}>
+                <AnimeList animeList={recommendations} />
               </Panel>
             )}
 

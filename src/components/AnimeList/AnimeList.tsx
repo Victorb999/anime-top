@@ -15,7 +15,7 @@ export const AnimeList = ({ animeList, ranked = false }: AnimeListProps) => {
     <div className={grid}>
       {animeList?.map((anime, index) => (
         <Link
-          key={anime.mal_id + index}
+          key={`${anime.mal_id}-${index}`}
           href={`/anime/${anime.mal_id}`}
           style={{ "--i": index } as React.CSSProperties}
           className="fade-in group flex flex-col bg-ink border border-line transition-[border-color,transform] duration-150 ease-out
